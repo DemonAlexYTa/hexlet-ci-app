@@ -1,11 +1,12 @@
 name: CI
+
 on:
   push:
     branches: [main]
-    paths:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
@@ -22,9 +23,11 @@ jobs:
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run test
+
   verify:
-  name: CI result
-  needs: [lint, test]
-  runs-on: ubuntu-26.04
-  steps:
-    - run: echo "All checks passed"
+    name: CI result
+    needs: [lint, test]
+    runs-on: ubuntu-26.04
+    steps:
+      - run: echo "All checks passed"
+
