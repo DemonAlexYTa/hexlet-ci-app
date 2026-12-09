@@ -1,8 +1,5 @@
 CI training
 ci-training
-
-
-
 sd
 # Example app for CI Hexlet course
 
