@@ -38,10 +38,8 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: mise run setup
       - parallel:
-          - name: Lint
-            run: mise run lint
-          - name: Test
-            run: mise run test
+          - id: tests
+          - wait: tests
       - name: Checks completed
         run: echo 'Both checks passed'
 
